@@ -7,11 +7,22 @@ from ...classroom.classrooms import Classroom
 from ...classroom.storage import SQLiteStore
 from .models import ExplainRequest, ExplanationView, RecipientExplanation, StudentHistory
 from .store import ExplanationStore
+from ..classroom_reports.models import StaffLesson, WholeReport
+from ..classroom_reports.store import ClassroomReportStore
 
 
 def explanations_router(classrooms: SQLiteStore) -> APIRouter:
     store = ExplanationStore(classrooms)
+    classroom_reports = ClassroomReportStore(classrooms)
     router = APIRouter(prefix="/api", tags=["课堂角色报告"])
+
+    @router.get("/staff/classrooms", response_model=list[StaffLesson])
+    def staff_classrooms(user: Annotated[User, Depends(current_user)]) -> list[StaffLesson]:
+        return classroom_reports.listing(user)
+
+    @router.post("/staff/classrooms/{cid}/report", response_model=WholeReport)
+    def classroom_report(cid: str, user: Annotated[User, Depends(current_user)]) -> WholeReport:
+        return classroom_reports.generate(cid, user)
 
     @router.get("/classrooms/{cid}/care/students/{student_id}/history", response_model=StudentHistory)
     def history(cid: str, student_id: str, user: Annotated[User, Depends(require_teacher)]) -> StudentHistory:
@@ -20,6 +31,9 @@ def explanations_router(classrooms: SQLiteStore) -> APIRouter:
     @router.post("/classrooms/{cid}/care/explanations", response_model=ExplanationView)
     def explain(cid: str, payload: ExplainRequest,
                 user: Annotated[User, Depends(require_teacher)]) -> ExplanationView:
+        role = "head_teacher" if user.display_role == "head_teacher" else "teacher"
+        if payload.perspective != role:
+            raise HTTPException(403, "无权切换岗位")
         return store.generate(cid, user.id, payload)
 
     @router.post("/care/me/explanations", response_model=RecipientExplanation)

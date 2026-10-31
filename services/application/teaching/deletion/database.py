@@ -7,6 +7,7 @@ DIRECT_TABLES = (
     "care_reports",
     "care_tag_batches",
     "care_explanations",
+    "classroom_report_cache",
     "audio_assets",
     "input_frames",
     "input_sessions",
