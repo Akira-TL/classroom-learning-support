@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from ...classroom.auth import User, current_user, require_teacher
 from ...classroom.classrooms import Classroom
 from ...classroom.storage import SQLiteStore
-from .models import ExplainRequest, ExplanationView, RecipientExplanation, StudentHistory
+from .models import ExplainRequest, ExplanationView, RecipientCount, RecipientExplanation, StudentHistory
 from .store import ExplanationStore
 from ..classroom_reports.models import StaffLesson, WholeReport
 from ..classroom_reports.store import ClassroomReportStore
@@ -51,6 +51,8 @@ def explanations_router(classrooms: SQLiteStore) -> APIRouter:
         record = store.generate(classroom.id, classroom.teacher_id, payload)
         return RecipientExplanation(id=record.id, student_id=record.student_id, perspective=user.role,
                                     source_fingerprint=record.source_fingerprint, model=record.model,
-                                    content=record.content)
+                                    content=record.content, counts=[
+                                        RecipientCount(label=item.label, count=item.current_count)
+                                        for item in record.comparison.summaries])
 
     return router

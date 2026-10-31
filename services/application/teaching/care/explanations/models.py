@@ -4,7 +4,7 @@ from pydantic import Field
 
 from ...models import StrictModel
 from ..models import CompareRequest, Observation
-from ..tags.models import TagBatch, TagComparison
+from ..tags.models import TagBatch, TagComparison, TagLabel
 
 Perspective = Literal["teacher", "head_teacher", "student", "parent", "teaching_director"]
 
@@ -33,6 +33,11 @@ class ExplanationView(StrictModel):
     comparison: TagComparison
 
 
+class RecipientCount(StrictModel):
+    label: TagLabel
+    count: int | None
+
+
 class RecipientExplanation(StrictModel):
     id: str
     student_id: str
@@ -41,6 +46,7 @@ class RecipientExplanation(StrictModel):
     model: str
     content: ExplainContent
     status: Literal["generated"] = "generated"
+    counts: list[RecipientCount] = Field(default_factory=list)
 
 
 class StudentHistory(StrictModel):
