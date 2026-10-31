@@ -80,6 +80,22 @@
 .shell-classroom { grid-template-columns: minmax(0,1fr); grid-template-areas: "header" "content"; }
 .shell-classroom .app-header { padding: 0 28px; gap: 16px; }
 .shell-classroom .app-brand { font-size: 19px; white-space: nowrap; }
+.header-classroom-title { padding-left: 24px; border-left: 1px solid var(--border); white-space: nowrap;
+  color: var(--text); font-weight: 650; font-size: 20px; overflow: hidden; text-overflow: ellipsis; }
+.shell-parent { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr);
+  grid-template-areas: "header" "content"; }
+.shell-parent .app-content { padding: 24px 16px; }
+.shell-parent .header-user { display: flex; padding: 5px 10px; background: #edf4ff;
+  color: #146cf5; border-radius: 6px; }
+@media (max-width: 720px) {
+  .shell-parent { grid-template-rows: auto minmax(0,1fr); grid-template-areas: "header" "content"; }
+  .shell-parent .app-header { flex-wrap: nowrap; gap: 8px; padding: 12px; }
+  .shell-parent .app-brand { font-size: 19px; gap: 8px; white-space: nowrap; }
+  .shell-parent .header-context { flex-wrap: nowrap; gap: 6px; }
+  .shell-parent .header-user { display: flex; font-size: 13px; }.shell-parent .header-user svg { display: none; }
+  .shell-parent .header-actions button { font-size: 13px; padding: 6px 8px; }
+  .shell-parent .app-content { padding: 18px 12px 12px; }
+}
 .classroom-navigation { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .classroom-navigation button { color: #526078; background: transparent; border: 0; border-radius: 5px;
   font-size: 15px; margin: 0; padding: 10px 14px; white-space: nowrap; }

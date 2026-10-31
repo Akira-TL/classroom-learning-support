@@ -7,7 +7,6 @@ import { sameComparisonScope, weekPeriods } from "../../../lib/care/periods";
 import { perspectives, tagNames, type AutoExplanation, type Perspective,
   type TagComparison } from "../../../lib/care/labels/types";
 import { countLabel, minuteRate } from "../../../lib/care/labels/presentation";
-import { LabelImport } from "./import";
 import { LabelPeriod } from "./period";
 import { AutomaticReport } from "./explanation";
 import common from "../care.module.css";
@@ -19,11 +18,11 @@ const dateLabels: Record<string, string> = {
 export function LabelDashboard({ classroom, student, active, initialPerspective = "teacher" }: {
   classroom: Classroom; student: string; active: boolean; initialPerspective?: Perspective;
 }) {
-  const [periods, setPeriods] = useState(() => weekPeriods(new Date().toLocaleDateString("sv-SE")));
+  const [periods] = useState(() => weekPeriods(new Date().toLocaleDateString("sv-SE")));
   const [comparison, setComparison] = useState<TagComparison | null>(null);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
-  const [perspective, setPerspective] = useState<Perspective>(initialPerspective);
+  const perspective = initialPerspective;
   const [explanation, setExplanation] = useState<AutoExplanation | null>(null);
   const [reportError, setReportError] = useState("");
   const [generating, setGenerating] = useState(false);
@@ -61,41 +60,22 @@ export function LabelDashboard({ classroom, student, active, initialPerspective 
   return <div className={styles.detail}>
     <header className={styles.detailHeader}><div className={common.actions}>
       <h2>学生{student.replace(/^student-/, "")} · 历史标签与变化</h2>
-      <button type="button" onClick={() => setRefresh((value) => value + 1)}>刷新数据</button>
     </div>
-      <div className={styles.perspectives} role="group" aria-label="切换报告预览视角">
-        {perspectives.map(([value, label]) => <button type="button" key={value} aria-pressed={perspective === value}
-          onClick={() => { setPerspective(value); setTab("report"); }}>{label}</button>)}
-      </div>
+      <span className={common.badge}>{perspectives.find(([value]) => value === perspective)?.[1]}</span>
     </header>
     <nav className={styles.detailTabs} aria-label="学生信息内容">
-      {([["report", "报告解读"], ["comparison", "变化统计"], ["records", "声音记录"]] as const)
+      {([["report", "状态报告"], ["comparison", "变化统计"], ["records", "声音记录"]] as const)
         .map(([value, label]) => <button key={value} type="button" aria-pressed={tab === value}
           onClick={() => setTab(value)}>{label}</button>)}
     </nav>
     <div ref={scrollArea} className={styles.detailScroll} tabIndex={0} aria-label="学生信息内容区">
-    <section hidden={tab !== "records"} className={styles.settings}>
-    <details><summary>选择上周、本周日期</summary><div className={common.periods}>
-      {Object.entries(periods).map(([key, value]) => <label key={key}>{dateLabels[key]}
-        <input type="date" value={value} onChange={(event) => setPeriods({ ...periods, [key]: event.target.value })} />
-      </label>)}
-    </div></details></section>
     {error && <p role="alert">{error}</p>}
-    {current && !hasData && <section className={`${common.card} ${styles.empty}`}><h2>等待导入标签</h2>
-      <p>导入所选学生的标签、时间戳和对应会话后，将显示上周与本周的变化。尚无数据不表示零次。</p>
-      <LabelImport classroomId={classroom.id} student={student} onSaved={() => setRefresh((value) => value + 1)} />
-    </section>}
+    {current && !hasData && <section className={`${common.card} ${styles.empty}`}><h2>暂无记录</h2></section>}
     {!current && !error && <p role="status">正在读取标签记录…</p>}
-    {hasData && <div hidden={tab !== "records"}><LabelImport classroomId={classroom.id} student={student}
-      onSaved={() => setRefresh((value) => value + 1)} /></div>}
-    {!current && error && <LabelImport classroomId={classroom.id} student={student}
-      onSaved={() => setRefresh((value) => value + 1)} />}
-    {!demonstration && tab === "report" && <p className={common.muted}>
-      教师预览不同对象的解释，实际学生与家长账号只访问本人或绑定孩子的报告。</p>}
     <div hidden={tab !== "report"}>
     {generating && <section className={common.card}><p role="status">正在生成报告…</p></section>}
     {reportError && <section className={common.card}><p role="alert">{reportError}</p>
-      <button type="button" onClick={() => setRefresh((value) => value + 1)}>重试读取与解释</button></section>}
+      </section>}
     {explanation && explanation.perspective === perspective && <AutomaticReport result={explanation} />}
     </div>
     {hasData && current && current.summaries.length > 0
@@ -110,7 +90,6 @@ export function LabelDashboard({ classroom, student, active, initialPerspective 
         <p>记录次数变化：{summary.count_difference === null ? "数据不足" : summary.count_difference > 0
           ? `增加 ${summary.count_difference} 次` : summary.count_difference < 0
             ? `减少 ${-summary.count_difference} 次` : "无变化"}</p>
-        {!demonstration && summary.notes.map((note, index) => <p key={index}>{note}</p>)}
       </article>)}
     </div>}
     {hasData && <div hidden={tab !== "records"} className={styles.periods}>
@@ -119,8 +98,5 @@ export function LabelDashboard({ classroom, student, active, initialPerspective 
       <LabelPeriod title="本周时间分布" batches={current?.current ?? []} active={active && tab === "records"}
         allowAudio={perspective !== "teaching_director"} onSaved={() => setRefresh((value) => value + 1)} />
     </div>}
-    {hasData && !demonstration && tab !== "report" && current?.notes.map((note, index) =>
-      <p className={common.muted} key={index}>
-      {note}</p>)}
   </div></div>;
 }

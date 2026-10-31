@@ -5,6 +5,7 @@ import type { Classroom } from "../../lib/types";
 import { seats } from "../../lib/care/labels/presentation";
 import type { Perspective } from "../../lib/care/labels/types";
 import { LabelDashboard } from "./labels/dashboard";
+import { WholeClassPanel } from "./whole-class";
 import common from "./care.module.css";
 import styles from "./labels/labels.module.css";
 
@@ -21,12 +22,12 @@ export function CarePanel({ classroom, active = true, initialPerspective = "teac
     return () => query.removeEventListener("change", update);
   }, []);
   return <section className={common.page} aria-label="课堂详情"><header className={common.heading}>
-    <h1>课堂详情</h1><p>{classroom.title}</p>
+    <h1>课堂详情</h1>
   </header>
   <nav className={styles.mobilePanes} aria-label="课堂详情区域">
     <button type="button" aria-pressed={mobilePane === "layout"} onClick={() => setMobilePane("layout")}>教室布局</button>
     <button type="button" aria-pressed={mobilePane === "student"} onClick={() => setMobilePane("student")}>
-      {selected ? `学生${Number(selected.replace("student-", ""))}信息` : "学生信息"}</button>
+      {selected ? `学生${Number(selected.replace("student-", ""))}信息` : "整体课堂"}</button>
   </nav>
   <div className={styles.windows}><section className={`${common.card} ${styles.seatPanel}`}
     data-mobile-active={mobilePane === "layout"} aria-label="演示教室座位布局">
@@ -35,13 +36,15 @@ export function CarePanel({ classroom, active = true, initialPerspective = "teac
     <div className={styles.seats}>{seats(classroom.students).map((seat) => <button key={seat.position} type="button"
       disabled={!seat.student} aria-pressed={selected === seat.student}
       aria-label={`${seat.student ?? "空位"}，${seat.position}号座位`}
-      onClick={() => { if (seat.student) { setSelected(seat.student); setMobilePane("student"); } }}>
-      <span>{seat.student ? `学生${seat.student.replace(/^student-/, "")}` : "空位"}</span>
-      <small>{seat.position}号座位</small>
+      onClick={() => { if (seat.student) { setSelected((previous) => previous === seat.student ? "" : seat.student);
+        setMobilePane("student"); } }}>
+      <span>{seat.student ? `学生${Number(seat.student.replace(/^student-/, ""))}` : ""}</span>
     </button>)}</div>
   </section>
   <div className={styles.studentWindow} data-mobile-active={mobilePane === "student"} aria-label="学生信息面板">
-  {!selected && <section className={common.card}><h2>信息面板</h2><p>选择左侧学生，查看其上周与本周记录。</p></section>}
+  <div className={styles.studentPanel} hidden={Boolean(selected)}>
+    <WholeClassPanel classroomId={classroom.id} perspective={initialPerspective}
+      active={active && !selected && (!narrow || mobilePane === "student")} /></div>
   {classroom.students.map((student) => <div className={styles.studentPanel} key={student} hidden={student !== selected}>
     <LabelDashboard classroom={classroom} student={student}
       active={active && student === selected && (!narrow || mobilePane === "student")}

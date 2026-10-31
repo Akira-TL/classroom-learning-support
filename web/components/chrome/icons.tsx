@@ -13,6 +13,9 @@ import { FileArrowDown } from "@phosphor-icons/react/dist/csr/FileArrowDown";
 import { House } from "@phosphor-icons/react/dist/csr/House";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { Microphone } from "@phosphor-icons/react/dist/csr/Microphone";
+import { MoonStars } from "@phosphor-icons/react/dist/csr/MoonStars";
+import { PencilSimple } from "@phosphor-icons/react/dist/csr/PencilSimple";
+import { Waveform } from "@phosphor-icons/react/dist/csr/Waveform";
 import { Notebook } from "@phosphor-icons/react/dist/csr/Notebook";
 import { PaperPlaneTilt } from "@phosphor-icons/react/dist/csr/PaperPlaneTilt";
 import { Pause } from "@phosphor-icons/react/dist/csr/Pause";
@@ -44,6 +47,9 @@ export const appIcons = {
   search: MagnifyingGlass,
   upload: UploadSimple,
   microphone: Microphone,
+  sleep: MoonStars,
+  pen: PencilSimple,
+  sound: Waveform,
   download: FileArrowDown,
   delete: Trash,
   warning: WarningCircle,

@@ -8,6 +8,7 @@ import { AppIcon } from "../components/chrome/icons";
 import { StudentReader } from "../components/students/reader";
 import { ParentReader } from "../components/reports/parent-reader";
 import { AdminOverview } from "../components/overview/panel";
+import { DirectorWorkspace } from "../components/classrooms/director-workspace";
 import { CareReader } from "../components/care/reader";
 import { selectionAfterRemoval } from "../lib/deletion/attempts";
 import { ApiError, api } from "../lib/api";
@@ -15,6 +16,7 @@ import type { Classroom, ClassroomContent, DemoRole, User } from "../lib/types";
 
 export default function Home() {
   const [view, setView] = useState("classrooms");
+  const [directorTitle, setDirectorTitle] = useState("");
   const [recipientView, setRecipientView] = useState<"status" | "learning">("status");
   const [user, setUser] = useState<User | null>(null);
   const authScope = useRef({ userId: user?.id ?? null, generation: 0 });
@@ -97,43 +99,29 @@ export default function Home() {
     setNotice("课堂已移除，受控入口已关闭；清除任务结果请在删除区域查看。");
   }
 
-  return <Shell user={user} activeView={user?.role === "teacher" ? view : user?.role ?? "classrooms"}
+  return <Shell user={user}
+    activeView={user?.role === "teacher" || user?.role === "admin" ? view : user?.role ?? "classrooms"}
+    classroomTitle={user?.role === "admin" ? directorTitle : selected?.title}
     onNavigate={navigateView} actions={user && <>
-      {user.role === "teacher" && selected && <>
-        <span className="badge badge-warning">语音接入待完整验收</span>
-        <button disabled={busy} onClick={() => openForm(selected)}>修改课堂</button>
-      </>}
-      <button disabled={busy} className="header-session" onClick={() => void perform(async () => {
-        const current = await api.me(); setUser(current); setNotice("当前会话有效。");
-      })}>检查当前会话</button>
       <button disabled={busy} onClick={() => void perform(async () => {
         await api.logout(); setUser(null); setClassrooms([]); setSelected(null); setFormOpen(false);
         setView("classrooms"); setNotice("已退出，可重新选择角色。");
-      })}><AppIcon name="signOut" size={17} />退出角色</button>
+      })}><AppIcon name="signOut" size={17} />退出</button>
     </>}>
     {error && <p role="alert">{error}</p>}
-    <p className="app-status" role="status" aria-live="polite">{busy ? "正在处理，请稍候…" : notice}</p>
+    <p className="app-status" role="status" aria-live="polite">{busy ? "加载中…" : ""}</p>
     <div className="page-stage">
     {!user ? <div className="login-layout"><div className="login-intro">
       <span className="badge badge-blue">课堂学习支持演示</span><h1>走进课堂，<br />看见每一位学生。</h1>
-      <p>从教室布局进入学生信息，查看声音标签、历史变化与不同角色的解释。</p>
-      <p className="muted">选择角色即可体验。</p>
     </div><LoginForm busy={busy} onLogin={login} /></div>
       : user.role === "student" || user.role === "parent" ? <section className="recipient-workspace">
-        <nav className="recipient-tabs" aria-label="个人报告内容">
-          <button type="button" aria-pressed={recipientView === "status"}
-            onClick={() => setRecipientView("status")}>课堂状态</button>
-          <button type="button" aria-pressed={recipientView === "learning"}
-            onClick={() => setRecipientView("learning")}>学习反馈</button>
-        </nav>
-        <div className="recipient-pane" hidden={recipientView !== "status"}>
+        <div className="recipient-pane">
           <CareReader key={`care-${user.id}`} audience={user.role} studentId={user.student_id ?? ""}
-            active={recipientView === "status"} /></div>
-        <div className="recipient-pane" hidden={recipientView !== "learning"}>
-          {user.role === "student" ? <StudentReader key={user.id} /> : <ParentReader key={user.id} />}
+            active />
         </div>
       </section>
-          : user.role === "admin" ? <AdminOverview key={user.id} />
+          : user.role === "admin" ? <DirectorWorkspace key={user.id} view={view}
+            onView={navigateView} onTitle={setDirectorTitle} />
             : <TeacherHome key={`${user.id}/${user.display_role ?? user.role}`} displayRole={user.display_role}
               view={view} onView={navigateView} classrooms={classrooms}
               selected={selected} formOpen={formOpen} formKey={formKey} busy={busy}
