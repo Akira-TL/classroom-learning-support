@@ -2,7 +2,6 @@
 
 import type { Classroom } from "../../lib/types";
 import type { Utterance } from "../../lib/speech";
-import { phaseNames, sourceNames } from "../../lib/speech";
 import { AudioPanel } from "../audio-panel";
 import { SourceDetails } from "./speech/source-details";
 import { segmentKey, speakerLabel, timeLabel } from "./types";
@@ -14,7 +13,7 @@ export function Timeline({ classroom, items, selected, onSelect, onSaved, active
 }) {
   const current = items.find((item) => segmentKey(item) === selected);
   return <section className={`${styles.card} ${styles.timeline}`} aria-label="课堂语音时间线">
-    <div className={styles.cardHeading}><div><span className={styles.eyebrow}>按接收会话与片段查看</span>
+    <div className={styles.cardHeading}><div>
       <h2>课堂语音与转写</h2></div><span className={styles.count}>{items.length} 个片段</span></div>
     {showPlayback && <div className={styles.playback}>
       <h3>{current ? `${timeLabel(current.start_ms)}—${timeLabel(current.end_ms)}` : "选择发言后回听"}</h3>
@@ -36,19 +35,14 @@ export function Timeline({ classroom, items, selected, onSelect, onSaved, active
     <ol className={styles.timelineList}>
       {items.map((item) => {
         const key = segmentKey(item);
-        const confirmed = [item.text_review, item.identity_review, item.question_review]
-          .every((state) => state === "confirmed");
         return <li key={key}>
           <article id={`utterance-${item.session_id}-${item.segment_id}`} className={styles.timelineArticle}>
             <button className={styles.timelineButton} aria-pressed={selected === key} onClick={() => onSelect(item)}>
               <span className={styles.rowMeta}><time>{timeLabel(item.start_ms)}—{timeLabel(item.end_ms)}</time>
-                <span className={styles.sourceBadge}>{sourceNames[item.source_kind]}</span></span>
+              </span>
               <span className={styles.rowSpeaker}>{speakerLabel(item)}
-                <span className={confirmed ? styles.good : styles.warning}>{confirmed ? "三项已核验" : "待核验"}</span>
               </span>
               <span className={styles.transcript}>{item.teacher_text ?? (item.upstream_text || "未识别出文字")}</span>
-              <span className={styles.rowMeta}>{phaseNames[item.phase]}
-                {item.overlap && " · 存在重叠语音"} · 发言版本 {item.version}</span>
             </button>
           </article>
         </li>;

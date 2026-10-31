@@ -10,7 +10,7 @@ export function speakerLabel(item: Utterance): string {
       return `学生${Number(item.source_ref?.replace("student-", ""))}`;
     }
   }
-  return item.student_alias?.replace(/^student-0*/, "学生") ?? "学生归属待核验";
+  return item.student_alias?.replace(/^student-0*/, "学生") ?? "课堂发言";
 }
 
 export function segmentKey(item: { session_id: string; segment_id: string }): string {

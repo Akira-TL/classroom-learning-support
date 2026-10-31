@@ -64,6 +64,9 @@
   width: 100%; text-align: left; display: grid; gap: 10px; padding: 17px 13px;
   border: 1px solid transparent; border-left: 3px solid transparent; margin: 0; color: #283750; border-radius: 6px;
 }
+.root .timelineButton, .root .timelineButton > *, .root .timelineButton .transcript {
+  text-align: left; justify-content: start; justify-items: start;
+}
 .root .timelineButton[aria-pressed="true"] { background: #edf5ff; border-color: #d6e7ff; border-left-color: #146cf5; }
 .rowMeta { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px;
   color: #7b8aa1; font-size: 12px; font-weight: 400; }

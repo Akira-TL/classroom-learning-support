@@ -20,7 +20,6 @@ export function QuestionDiagram({ question }: { question: Question }) {
       role="img" aria-labelledby={`${uniqueId}-title ${uniqueId}-description`}>
       <title id={`${uniqueId}-title`}>{question.id}：长方形四块示意</title>
       <desc id={`${uniqueId}-description`}>{template.accessibleDescription}
-        按教师核验说明绘制的示意，非原始课堂图片。
       </desc>
       {parts.map((part, index) => <g key={part.label}>
         <rect x={part.x} y="8" width={part.width} height="128" fill={fills[index]} />
@@ -34,7 +33,6 @@ export function QuestionDiagram({ question }: { question: Question }) {
     </svg>
     <figcaption className={styles.caption}>
       <span className={styles.ratio}>面积比 {template.widths.join(":")}（示意）</span>
-      <span>按教师核验说明绘制，非原始课堂图片。</span>
     </figcaption>
   </figure>;
 }

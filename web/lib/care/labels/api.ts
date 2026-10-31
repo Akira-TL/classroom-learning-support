@@ -10,6 +10,7 @@ export const batchAudioPath = (cid: string, bid: string) =>
   `/api${route(cid)}/tag-batches/${encodeURIComponent(bid)}/audio`;
 const audioErrorSchema = z.object({ detail: z.string() });
 export const labelsApi = {
+  list: (cid: string) => request(`${route(cid)}/tag-batches`, z.array(tagBatchSchema)),
   import: (cid: string, body: TagImport) => request(`${route(cid)}/tag-batches`, tagBatchSchema,
     "POST", JSON.stringify(body)),
   compare: (body: CompareRequest) => request("/care/tag-comparison", tagComparisonSchema, "POST", JSON.stringify(body)),
