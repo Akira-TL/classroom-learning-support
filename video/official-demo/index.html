@@ -93,8 +93,8 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="55" data-width="1920" data-height="1080">
-      <section id="s1" class="scene clip" data-start="0" data-duration="6" data-track-index="0">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.5" data-width="1920" data-height="1080">
+      <section id="s1" class="scene clip" data-start="0" data-duration="8.5" data-track-index="0">
         <div class="bars">
           <div class="row" id="r0" style="top: 0px"><i class="label">老师</i></div>
           <div class="row" id="r1" style="top: 90px"><i class="label">学生甲</i></div>
@@ -106,7 +106,7 @@
         <div class="subtitle">一节课四十分钟，录播只录得到老师的声音。</div>
       </section>
 
-      <section id="s2" class="scene clip" data-start="6" data-duration="9" data-track-index="0">
+      <section id="s2" class="scene clip" data-start="8.5" data-duration="9" data-track-index="0">
         <div class="tag">01　课堂声场</div>
         <div class="viewport dark" id="v2" style="left: 80px; top: 110px; width: 920px; height: 760px">
           <div class="stage" data-layout-allow-overflow id="st2">
@@ -122,7 +122,7 @@
         <div class="subtitle">课前读两句话注册声音，几个人同时发言，也能分开。</div>
       </section>
 
-      <section id="s3" class="scene clip" data-start="15" data-duration="12" data-track-index="0">
+      <section id="s3" class="scene clip" data-start="17.5" data-duration="12" data-track-index="0">
         <div class="tag">02　老师核验</div>
         <div class="viewport" id="v3" style="left: 80px; top: 100px; width: 1760px; height: 790px">
           <div class="stage" data-layout-allow-overflow id="st3">
@@ -134,7 +134,7 @@
         <div class="subtitle">每一条判断，都能回到原话和时间点，由老师核验之后才算数。</div>
       </section>
 
-      <section id="s4" class="scene clip" data-start="27" data-duration="12" data-track-index="0">
+      <section id="s4" class="scene clip" data-start="29.5" data-duration="12" data-track-index="0">
         <div class="tag">03　课堂报告</div>
         <div class="viewport" id="v4" style="left: 80px; top: 100px; width: 1760px; height: 790px">
           <div class="stage" data-layout-allow-overflow id="st4">
@@ -150,7 +150,7 @@
         <div class="subtitle">课后，老师能看到谁在说、哪里有重叠，提问停留在哪个层次。</div>
       </section>
 
-      <section id="s5" class="scene clip" data-start="39" data-duration="10" data-track-index="0">
+      <section id="s5" class="scene clip" data-start="41.5" data-duration="10" data-track-index="0">
         <div class="tag">04　分角色反馈</div>
         <div class="viewport" id="v5" style="left: 80px; top: 100px; width: 1760px; height: 790px">
           <div class="stage" data-layout-allow-overflow id="st5">
@@ -163,7 +163,7 @@
         <div class="subtitle">老师确认后，学生收到练习，家长收到家庭活动，管理者只看汇总。</div>
       </section>
 
-      <section id="s6" class="scene clip" data-start="49" data-duration="6" data-track-index="0">
+      <section id="s6" class="scene clip" data-start="51.5" data-duration="6" data-track-index="0">
         <div class="brand">
           <div class="name" id="s6n">观音</div>
           <div class="sub" id="s6s">课堂学习支持系统</div>
@@ -171,6 +171,12 @@
         </div>
         <div class="note" style="left: 0; right: 0; bottom: 60px; text-align: center">演示画面均为模拟资料，不含真实学生信息</div>
       </section>
+      <audio id="vo-s1" src="assets/vo-s1.wav" data-start="0.3" data-duration="7.62" data-track-index="1"></audio>
+      <audio id="vo-s2" src="assets/vo-s2.wav" data-start="8.7" data-duration="8.67" data-track-index="1"></audio>
+      <audio id="vo-s3" src="assets/vo-s3.wav" data-start="17.9" data-duration="6.92" data-track-index="1"></audio>
+      <audio id="vo-s4" src="assets/vo-s4.wav" data-start="29.9" data-duration="7.41" data-track-index="1"></audio>
+      <audio id="vo-s5" src="assets/vo-s5.wav" data-start="41.9" data-duration="7.22" data-track-index="1"></audio>
+      <audio id="vo-s6" src="assets/vo-s6.wav" data-start="52" data-duration="3.87" data-track-index="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -203,49 +209,49 @@
 
       tl.from("#s1 .row", { opacity: 0, x: -40, duration: 0.5, stagger: 0.12 }, 0.1);
       const studentBars = "#s1 .row b:not([data-row='0'])";
-      tl.to(studentBars, { background: "#1d2740", duration: 0.6 }, 1.6);
-      tl.from("#s1q", { opacity: 0, y: 30, duration: 0.6, ease: "power3.out" }, 3.2);
-      tl.to(studentBars, { background: "#ffad42", duration: 0.5, stagger: { each: 0.004, from: "edges" } }, 4.6);
+      tl.to(studentBars, { background: "#1d2740", duration: 0.6 }, 2.0);
+      tl.from("#s1q", { opacity: 0, y: 30, duration: 0.6, ease: "power3.out" }, 4.3);
+      tl.to(studentBars, { background: "#ffad42", duration: 0.5, stagger: { each: 0.004, from: "edges" } }, 5.8);
 
       const st2 = document.getElementById("st2"), v2 = document.getElementById("v2");
-      focus(st2, v2, { x: 0, y: 0, w: 1055, h: 1491 }, 6, 0);
-      focus(st2, v2, { x: 20, y: 520, w: 760, h: 420 }, 6.6, 2.0);
-      focus(st2, v2, { x: 520, y: 640, w: 520, h: 330 }, 9.2, 1.8);
-      focus(st2, v2, { x: 30, y: 990, w: 1000, h: 200 }, 11.8, 1.8);
-      tl.to("#p1", { opacity: 1, x: 0, duration: 0.5 }, 6.8);
-      tl.to("#p2", { opacity: 1, duration: 0.5 }, 9.4);
-      tl.to("#p3", { opacity: 1, duration: 0.5 }, 12.0);
-      tl.from("#s2 .note", { opacity: 0, duration: 0.5 }, 9.6);
+      focus(st2, v2, { x: 0, y: 0, w: 1055, h: 1491 }, 8.5, 0);
+      focus(st2, v2, { x: 20, y: 520, w: 760, h: 420 }, 9.1, 2.0);
+      focus(st2, v2, { x: 520, y: 640, w: 520, h: 330 }, 11.7, 1.8);
+      focus(st2, v2, { x: 30, y: 990, w: 1000, h: 200 }, 14.3, 1.8);
+      tl.to("#p1", { opacity: 1, x: 0, duration: 0.5 }, 9.3);
+      tl.to("#p2", { opacity: 1, duration: 0.5 }, 11.9);
+      tl.to("#p3", { opacity: 1, duration: 0.5 }, 14.5);
+      tl.from("#s2 .note", { opacity: 0, duration: 0.5 }, 12.1);
 
       const st3 = document.getElementById("st3"), v3 = document.getElementById("v3");
-      focus(st3, v3, { x: 0, y: 0, w: 1586, h: 992 }, 15, 0);
-      focus(st3, v3, { x: 500, y: 300, w: 660, h: 400 }, 16.5, 1.8);
-      pulse("#h3a", 18.4, 3.4);
-      focus(st3, v3, { x: 1120, y: 340, w: 470, h: 500 }, 22.0, 1.6);
-      pulse("#h3b", 23.6, 2.9);
-      focus(st3, v3, { x: 0, y: 0, w: 1586, h: 992 }, 26.0, 0.9);
+      focus(st3, v3, { x: 0, y: 0, w: 1586, h: 992 }, 17.5, 0);
+      focus(st3, v3, { x: 500, y: 300, w: 660, h: 400 }, 19, 1.8);
+      pulse("#h3a", 20.9, 3.4);
+      focus(st3, v3, { x: 1120, y: 340, w: 470, h: 500 }, 24.5, 1.6);
+      pulse("#h3b", 26.1, 2.9);
+      focus(st3, v3, { x: 0, y: 0, w: 1586, h: 992 }, 28.5, 0.9);
 
       const st4 = document.getElementById("st4"), v4 = document.getElementById("v4");
-      focus(st4, v4, { x: 0, y: 0, w: 1586, h: 992 }, 27, 0);
-      focus(st4, v4, { x: 20, y: 640, w: 760, h: 330 }, 28.2, 1.6);
-      pulse("#h4a", 30.0, 0.9);
-      pulse("#h4b", 30.9, 0.9);
-      pulse("#h4c", 31.8, 0.9);
-      pulse("#h4d", 32.7, 0.9);
-      focus(st4, v4, { x: 790, y: 150, w: 770, h: 590 }, 34.0, 1.6);
-      pulse("#h4e", 35.6, 2.6);
-      pulse("#h4f", 35.9, 2.3);
+      focus(st4, v4, { x: 0, y: 0, w: 1586, h: 992 }, 29.5, 0);
+      focus(st4, v4, { x: 20, y: 640, w: 760, h: 330 }, 30.7, 1.6);
+      pulse("#h4a", 32.5, 0.9);
+      pulse("#h4b", 33.4, 0.9);
+      pulse("#h4c", 34.3, 0.9);
+      pulse("#h4d", 35.2, 0.9);
+      focus(st4, v4, { x: 790, y: 150, w: 770, h: 590 }, 36.5, 1.6);
+      pulse("#h4e", 38.1, 2.6);
+      pulse("#h4f", 38.4, 2.3);
 
       const st5 = document.getElementById("st5"), v5 = document.getElementById("v5");
-      focus(st5, v5, { x: 0, y: 0, w: 1586, h: 992 }, 39, 0);
-      pulse("#h5a", 40.0, 2.4);
-      pulse("#h5b", 42.6, 2.4);
-      focus(st5, v5, { x: 800, y: 560, w: 780, h: 360 }, 45.0, 1.4);
-      pulse("#h5c", 46.4, 2.2);
+      focus(st5, v5, { x: 0, y: 0, w: 1586, h: 992 }, 41.5, 0);
+      pulse("#h5a", 42.5, 2.4);
+      pulse("#h5b", 45.1, 2.4);
+      focus(st5, v5, { x: 800, y: 560, w: 780, h: 360 }, 47.5, 1.4);
+      pulse("#h5c", 48.9, 2.2);
 
-      tl.from("#s6n", { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 1.0, ease: "power3.out" }, 49.3);
-      tl.from("#s6s", { opacity: 0, y: 20, duration: 0.6 }, 50.2);
-      tl.from("#s6g", { opacity: 0, y: 20, duration: 0.7 }, 51.0);
+      tl.from("#s6n", { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 1.0, ease: "power3.out" }, 51.8);
+      tl.from("#s6s", { opacity: 0, y: 20, duration: 0.6 }, 52.7);
+      tl.from("#s6g", { opacity: 0, y: 20, duration: 0.7 }, 53.5);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
