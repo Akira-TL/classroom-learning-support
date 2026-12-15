@@ -6,6 +6,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { buildStage } from "./stage.js";
 
 const W = 1920;
 const H = 1080;
@@ -503,7 +504,9 @@ function label(text, color, w = 1.1) {
     g.textBaseline = "middle";
     g.fillText(text, 320, 106);
   });
-  const spMat = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false });
+  const spMat = new THREE.SpriteMaterial({
+    map: t, transparent: true, depthWrite: false, toneMapped: false, depthTest: false,
+  });
   const sp = new THREE.Sprite(spMat);
   sp.scale.set(w, w * 0.3125, 1);
   overlayScene.add(sp);
@@ -567,8 +570,19 @@ const speakers = [
   { who: people[2], color: C.s2, span: [11.2, 14.4], track: true, lane: 3.45 },
   { who: people[9], color: C.s9, span: [11.6, 14.6], track: true, lane: 2.8 },
 ];
+const finaleColors = [0x5ee6ff, 0xffb04a, 0xff7d66, 0x5ef2a6, 0xb38cff, 0xffd36e];
+people.forEach((p, i) => {
+  const color = new THREE.Color(finaleColors[i % finaleColors.length]);
+  speakers.push({ who: p, color, span: [52.4 + seeded(i) * 1.2, 57.5], finale: true });
+});
 speakers.forEach((s) => {
   s.rings = ringSet(5);
+  if (s.finale) {
+    s.halo = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.02, 8, 80), glowMat(s.color, 2.6, 0));
+    s.halo.rotation.x = -Math.PI / 2;
+    s.halo.position.set(s.who.x, 0.03, s.who.z - 0.2);
+    scene.add(s.halo);
+  }
   if (s.q) s.bubble = bubble("?", "#ff9a2e");
 });
 
@@ -622,6 +636,19 @@ const keys = [
   [13.6, [1.2, 7.0, -5.0], [0, 0.5, 0.9]],
   [15.4, [0, 5.2, 8.0], [0, 2.6, -0.8]],
   [17.5, [0, 4.6, 6.6], [0, 3.0, -1.2]],
+  [19.2, [0, 8.2, 8.4], [0, 7.5, 0]],
+  [21.6, [0.6, 7.7, 4.9], [0.5, 7.25, 0.4]],
+  [24.3, [1.8, 7.8, 5.0], [1.3, 7.5, 0.3]],
+  [27.4, [0, 8.2, 8.4], [0, 7.6, 0]],
+  [29.6, [-0.7, 9.0, 9.2], [0.2, 8.6, 0]],
+  [33.6, [0.9, 8.8, 8.6], [0.2, 8.6, 0]],
+  [36.2, [0, 8.1, 8.6], [0, 7.6, 0.6]],
+  [40.8, [0.4, 8.2, 8.4], [0, 7.5, 0.5]],
+  [44.6, [-0.4, 8.0, 8.6], [-0.2, 7.5, 0.2]],
+  [47.4, [2.3, 7.7, 4.3], [1.9, 7.2, 0.0]],
+  [50.2, [1.0, 8.1, 7.8], [0.4, 7.5, 0.2]],
+  [53.4, [0, 8.4, 14.6], [0, 2.2, 0]],
+  [57.5, [0, 7.6, 13.2], [0, 2.4, 0]],
 ];
 const tmpA = new THREE.Vector3();
 const tmpB = new THREE.Vector3();
@@ -679,6 +706,7 @@ function updateTrack(s, t) {
   s.bars.instanceMatrix.needsUpdate = true;
   s.bars.visible = barsOn > 0.001;
   const rise = ramp(t, 14.4, 15.6);
+  const merge = ramp(t, 17.6, 18.9);
   for (let i = 0; i < 34; i++) {
     const u = i / 33;
     const spread = ramp(t, 15.0 + u * 0.6, 16.4 + u * 0.6);
@@ -686,13 +714,13 @@ function updateTrack(s, t) {
     const py = micPos.y + (s.lane - micPos.y) * rise;
     const pz = micPos.z + (0.4 - micPos.z) * rise;
     const amp = spread * (0.05 + 0.26 * Math.abs(Math.sin(i * 0.8 + t * 6 + s.lane * 3)) * Math.sin(u * Math.PI));
-    dummy.position.set(px, py, pz);
-    dummy.scale.set(1, Math.max(0.0001, amp + 0.03 * rise), 1);
+    dummy.position.set(px * (1 - merge), py + (7.6 - py) * merge, pz * (1 - merge));
+    dummy.scale.set(1, Math.max(0.0001, (amp + 0.03 * rise) * (1 - merge)), 1);
     dummy.updateMatrix();
     s.stream.setMatrixAt(i, dummy.matrix);
   }
   s.stream.instanceMatrix.needsUpdate = true;
-  s.stream.visible = rise > 0.001;
+  s.stream.visible = rise > 0.001 && merge < 0.999;
 }
 
 function updateSpeaker(s, t) {
@@ -706,6 +734,7 @@ function updateSpeaker(s, t) {
     s.bubble.position.set(s.who.x + 0.15, s.who.headY + 0.58 + Math.sin(t * 2.4 + s.who.x) * 0.04, s.who.z);
   }
   if (s.track) updateTrack(s, t);
+  if (s.finale) setGlow(s.halo, ramp(t, s.span[0] + 0.3, s.span[0] + 0.8));
 }
 
 function updateDust(t) {
@@ -754,11 +783,15 @@ function renderAt(t) {
     p.head.rotation.x = 0;
   });
   teacher.head.rotation.x = 0;
-  boardMat.color.setScalar(1 - 0.7 * ramp(t, 14.6, 15.6));
+  boardMat.color.setScalar(1 - 0.7 * ramp(t, 14.6, 15.6) * (1 - ramp(t, 50.5, 51.5)) - 0.75 * ramp(t, 51.6, 52.6));
   updateDust(t);
   speakers.forEach((s) => updateSpeaker(s, t));
+  stageUpdate(t, camera);
   composer.render();
 }
 
+const stageUpdate = await buildStage({
+  THREE, scene, overlayScene, add, rbox, glowMat, canvasTex, ramp, setGlow, seeded,
+});
 window.renderAt = renderAt;
 renderAt(0);

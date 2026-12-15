@@ -75,6 +75,44 @@
         border-radius: 50%;
         margin-right: 8px;
       }
+      .brand { position: absolute; left: 0; right: 0; top: 96px; text-align: center; }
+      .brand .name {
+        font-size: 150px;
+        font-weight: 900;
+        letter-spacing: 0.2em;
+        background: linear-gradient(90deg, var(--cyan), #a9bfff 55%, var(--amber));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.6));
+      }
+      .brand .sub {
+        margin-top: 6px;
+        font-size: 40px;
+        letter-spacing: 0.32em;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      }
+      .brand .slogan {
+        margin-top: 34px;
+        font-size: 52px;
+        font-weight: 800;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(7, 12, 28, 0.88) 0%, rgba(7, 12, 28, 0.55) 38%, rgba(7, 12, 28, 0) 58%,
+          rgba(7, 12, 28, 0) 82%, rgba(7, 12, 28, 0.7) 100%);
+      }
+      .legal {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 40px;
+        text-align: center;
+        font-size: 28px;
+        color: var(--muted);
+      }
       .note {
         position: absolute;
         right: 80px;
@@ -87,9 +125,9 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="17.5" data-width="1920" data-height="1080">
-      <canvas id="gl" class="clip" data-start="0" data-duration="17.5" width="1920" height="1080"></canvas>
-      <div class="overlay vignette clip" data-start="0" data-duration="17.5"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.5" data-width="1920" data-height="1080">
+      <canvas id="gl" class="clip" data-start="0" data-duration="57.5" width="1920" height="1080"></canvas>
+      <div class="overlay vignette clip" data-start="0" data-duration="57.5"></div>
 
       <div class="overlay clip" id="o1" data-start="0" data-duration="8.5">
         <div class="big" id="q1">学生说了什么？<em>是谁说的？</em></div>
@@ -108,20 +146,58 @@
         <div class="subtitle">课前读两句话注册声音，几个人同时发言，也能分开。</div>
       </div>
 
+      <div class="overlay clip" id="o3" data-start="17.5" data-duration="12">
+        <div class="tag">02　老师核验</div>
+        <div class="subtitle">每一条判断，都能回到原话和时间点，由老师核验之后才算数。</div>
+      </div>
+
+      <div class="overlay clip" id="o4" data-start="29.5" data-duration="12">
+        <div class="tag">03　课堂报告</div>
+        <div class="subtitle">课后，老师能看到谁在说、哪里有重叠，提问停留在哪个层次。</div>
+      </div>
+
+      <div class="overlay clip" id="o5" data-start="41.5" data-duration="10">
+        <div class="tag">04　分角色反馈</div>
+        <div class="card" id="c5" style="top: 150px; left: 80px; right: auto">
+          隐私优先<span>有效证据涉及学生少于 5 人时，自动隐藏学生指标</span>
+        </div>
+        <div class="subtitle">老师确认后，学生收到练习，家长收到家庭活动，管理者只看汇总。</div>
+      </div>
+
+      <div class="overlay clip" id="o6" data-start="51.5" data-duration="6">
+        <div class="shade" id="shade"></div>
+        <div class="brand">
+          <div class="name" id="b1">观音</div>
+          <div class="sub" id="b2">课堂学习支持系统</div>
+          <div class="slogan" id="b3">让课堂里每个学生的声音都被听见</div>
+        </div>
+        <div class="legal">演示画面均为模拟资料，不含真实学生信息</div>
+      </div>
+
       <audio id="vo-s1" src="assets/vo-s1.wav" data-start="0.3" data-duration="7.62" data-track-index="1"></audio>
       <audio id="vo-s2" src="assets/vo-s2.wav" data-start="8.7" data-duration="8.67" data-track-index="1"></audio>
+      <audio id="vo-s3" src="assets/vo-s3.wav" data-start="17.9" data-duration="6.92" data-track-index="1"></audio>
+      <audio id="vo-s4" src="assets/vo-s4.wav" data-start="29.9" data-duration="7.41" data-track-index="1"></audio>
+      <audio id="vo-s5" src="assets/vo-s5.wav" data-start="41.9" data-duration="7.22" data-track-index="1"></audio>
+      <audio id="vo-s6" src="assets/vo-s6.wav" data-start="52" data-duration="3.87" data-track-index="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const clock = { t: 0 };
       const draw = () => window.renderAt && window.renderAt(clock.t);
-      tl.to(clock, { t: 17.5, duration: 17.5, ease: "none", onUpdate: draw }, 0);
+      tl.to(clock, { t: 57.5, duration: 57.5, ease: "none", onUpdate: draw }, 0);
       tl.from("#q1", { opacity: 0, y: 30, scale: 0.96, duration: 0.7, ease: "back.out(1.6)" }, 4.3);
       tl.to("#q1", { opacity: 0, duration: 0.4 }, 7.9);
       tl.fromTo("#c1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 9.3);
       tl.fromTo("#c2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 11.9);
       tl.fromTo("#c3", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 14.5);
       tl.to("#n2", { opacity: 1, duration: 0.5 }, 12.4);
+      tl.fromTo("#c5", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 46.8);
+      tl.to("#c5", { opacity: 0, duration: 0.4 }, 50.4);
+      tl.from("#shade", { opacity: 0, duration: 0.8 }, 51.6);
+      tl.from("#b1", { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 1.0, ease: "power3.out" }, 52.0);
+      tl.from("#b2", { opacity: 0, y: 20, duration: 0.6 }, 52.8);
+      tl.from("#b3", { opacity: 0, y: 20, duration: 0.7 }, 53.5);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
