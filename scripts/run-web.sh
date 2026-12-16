@@ -7,7 +7,7 @@ if [[ "$#" -gt 1 || ( "$MODE" != "dev" && "$MODE" != "production" ) ]]; then
 fi
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "$ROOT/logs"
-if ! command -v node >/dev/null 2>&1; then
+if ! command -v node >/dev/null 2>&1 && command -v cygpath >/dev/null 2>&1; then
   NVM_NODE="$(cygpath -u "$LOCALAPPDATA/nvm/v24.22.2")"
   export PATH="$NVM_NODE:$PATH"
 fi
@@ -18,7 +18,7 @@ if [[ "$MODE" == "production" ]]; then
     echo "尚无生产构建，请先执行 npm run build --prefix web。" >&2
     exit 1
   fi
-  npm run start -- --port 3000 2>&1 | tee -a "$ROOT/logs/web.log"
+  npm run start -- --hostname "${WEB_HOST:-127.0.0.1}" --port "${WEB_PORT:-3000}" 2>&1 | tee -a "$ROOT/logs/web.log"
 else
-  npm run dev -- --port 3000 2>&1 | tee -a "$ROOT/logs/web.log"
+  npm run dev -- --hostname "${WEB_HOST:-127.0.0.1}" --port "${WEB_PORT:-3000}" 2>&1 | tee -a "$ROOT/logs/web.log"
 fi
