@@ -1,3 +1,4 @@
+import os
 from html import escape
 
 from .diagrams import question_diagram
@@ -44,7 +45,8 @@ def render_report(metadata: ExportMetadata, source: ExportSources) -> str:
             f"证据版本：{source.evidence.revision}\n教学安排版本：{plan.revision}",
         )
     )
-    url = f"http://127.0.0.1:3000/api/exports/{metadata.id}/status"
+    base = os.getenv("CLASSROOM_PUBLIC_URL", "http://127.0.0.1:3000").rstrip("/")
+    url = f"{base}/api/exports/{metadata.id}/status"
     return (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1"><title>教师教学支持报告</title>'

@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from .storage import SQLiteStore
 
 COOKIE_NAME = "classroom_session"
+LOCAL_ORIGINS = ("http://127.0.0.1:3000", "http://localhost:3000")
 DisplayRole = Literal["teacher", "head_teacher", "student", "parent", "teaching_director"]
 
 
@@ -20,12 +21,20 @@ class AuthSettings(BaseModel):
     demo_password: SecretStr | None = Field(default=None, min_length=12)
     session_seconds: int = Field(default=28800, ge=60, le=86400)
     secure_cookie: bool = False
-    trusted_origins: tuple[str, ...] = ("http://127.0.0.1:3000", "http://localhost:3000")
+    trusted_origins: tuple[str, ...] = LOCAL_ORIGINS
 
     @classmethod
     def from_environment(cls) -> "AuthSettings":
         password = os.getenv("DEMO_PASSWORD", "")
-        return cls(demo_password=SecretStr(password) if len(password) >= 12 else None)
+        extra = tuple(
+            origin.strip().rstrip("/")
+            for origin in os.getenv("CLASSROOM_TRUSTED_ORIGINS", "").split(",")
+            if origin.strip()
+        )
+        return cls(
+            demo_password=SecretStr(password) if len(password) >= 12 else None,
+            trusted_origins=LOCAL_ORIGINS + extra,
+        )
 
 
 class User(BaseModel):
