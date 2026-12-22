@@ -28,3 +28,6 @@ models/
 *.pth
 *.onnx
 *.safetensors
+
+# 比赛交付压缩包由打包脚本生成
+artifacts/
