@@ -5,19 +5,18 @@ import { LoginForm } from "../components/login-form";
 import { TeacherHome } from "../components/classrooms/teacher-home";
 import { Shell } from "../components/chrome/shell";
 import { AppIcon } from "../components/chrome/icons";
-import { StudentReader } from "../components/students/reader";
-import { ParentReader } from "../components/reports/parent-reader";
-import { AdminOverview } from "../components/overview/panel";
 import { DirectorWorkspace } from "../components/classrooms/director-workspace";
 import { CareReader } from "../components/care/reader";
 import { selectionAfterRemoval } from "../lib/deletion/attempts";
 import { ApiError, api } from "../lib/api";
+import { isVideoClassroom } from "../lib/demo/video";
 import type { Classroom, ClassroomContent, DemoRole, User } from "../lib/types";
 
 export default function Home() {
   const [view, setView] = useState("classrooms");
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const videoRequest = useRef(0);
   const [directorTitle, setDirectorTitle] = useState("");
-  const [recipientView, setRecipientView] = useState<"status" | "learning">("status");
   const [user, setUser] = useState<User | null>(null);
   const authScope = useRef({ userId: user?.id ?? null, generation: 0 });
   if (authScope.current.userId !== (user?.id ?? null)) {
@@ -42,7 +41,7 @@ export default function Home() {
     if (failure instanceof ApiError && failure.status === 401) {
       setUser(null); setClassrooms([]); setSelected(null); setFormOpen(false);
     }
-    setError(failure instanceof Error ? failure.message : "操作失败，未确认成功。");
+    setError(failure instanceof Error ? failure.message : "操作失败");
   }
 
   useEffect(() => {
@@ -65,10 +64,25 @@ export default function Home() {
     try { await action(); } catch (failure) { report(failure); } finally { setBusy(false); }
   }
 
+  async function openVideo(file: File) {
+    const request = ++videoRequest.current;
+    const generation = authScope.current.generation;
+    setVideoFile(file);
+    await perform(async () => {
+      const list = await api.classrooms();
+      if (request !== videoRequest.current || generation !== authScope.current.generation) return;
+      const classroom = list.find(isVideoClassroom);
+      if (!classroom) throw new Error("课堂实录暂时无法打开");
+      const incoming = await api.classroom(classroom.id);
+      if (request !== videoRequest.current || generation !== authScope.current.generation) return;
+      setClassrooms(list); setSelected(incoming); setFormOpen(false); setView("review");
+    });
+  }
+
   async function login(role: DemoRole, studentId?: string) {
     await perform(async () => {
       const current = await api.demoLogin(role, studentId);
-      setRecipientView("status");
+      setVideoFile(null);
       setUser(current); setSelected(null); setFormOpen(false); setView("classrooms");
       setClassrooms(current.role === "teacher" ? await api.classrooms() : []);
       setNotice("已进入所选演示角色。");
@@ -104,7 +118,7 @@ export default function Home() {
     classroomTitle={user?.role === "admin" ? directorTitle : selected?.title}
     onNavigate={navigateView} actions={user && <>
       <button disabled={busy} onClick={() => void perform(async () => {
-        await api.logout(); setUser(null); setClassrooms([]); setSelected(null); setFormOpen(false);
+        await api.logout(); setVideoFile(null); setUser(null); setClassrooms([]); setSelected(null); setFormOpen(false);
         setView("classrooms"); setNotice("已退出，可重新选择角色。");
       })}><AppIcon name="signOut" size={17} />退出</button>
     </>}>
@@ -112,7 +126,7 @@ export default function Home() {
     <p className="app-status" role="status" aria-live="polite">{busy ? "加载中…" : ""}</p>
     <div className="page-stage">
     {!user ? <div className="login-layout"><div className="login-intro">
-      <span className="badge badge-blue">课堂学习支持演示</span><h1>走进课堂，<br />看见每一位学生。</h1>
+      <h1>走进课堂，<br />看见每一位学生。</h1>
     </div><LoginForm busy={busy} onLogin={login} /></div>
       : user.role === "student" || user.role === "parent" ? <section className="recipient-workspace">
         <div className="recipient-pane">
@@ -123,7 +137,7 @@ export default function Home() {
           : user.role === "admin" ? <DirectorWorkspace key={user.id} view={view}
             onView={navigateView} onTitle={setDirectorTitle} />
             : <TeacherHome key={`${user.id}/${user.display_role ?? user.role}`} displayRole={user.display_role}
-              view={view} onView={navigateView} classrooms={classrooms}
+              view={view} onView={navigateView} classrooms={classrooms} videoFile={videoFile} onVideoFile={openVideo}
               selected={selected} formOpen={formOpen} formKey={formKey} busy={busy}
               onForm={openForm} onSave={save} onCancel={() => setFormOpen(false)} onRemoved={removed}
               onRefresh={() => perform(async () => {
@@ -134,3 +148,6 @@ export default function Home() {
     </div>
   </Shell>;
 }
+
+
+

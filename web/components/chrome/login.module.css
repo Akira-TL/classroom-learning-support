@@ -24,3 +24,6 @@
 .note { font-size: 12px; color: #7c8ba0; margin: 20px 0 0; }
 @media (max-width: 600px) { .card { padding: 20px; } .roles { grid-template-columns: 1fr; }
   .student { grid-column: auto; grid-template-columns: 1fr; } }
+.roles button:nth-child(2) svg { color: #20a794; }.roles button:nth-child(3) svg { color: #8c6add; }
+.roles button:nth-child(4) svg { color: #eb9952; }.roles button { min-height: 132px; justify-content: center; }
+.roles { gap: 16px; margin-top: 24px; }.card { border-radius: 12px; padding: 32px; }

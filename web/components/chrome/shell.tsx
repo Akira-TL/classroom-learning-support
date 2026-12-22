@@ -34,7 +34,7 @@ export interface ShellProps {
 }
 
 export function Shell({ user, activeView, onNavigate, children, actions, classroomTitle }: ShellProps) {
-  const classroomWorkspace = user?.role === "teacher"
+  const classroomWorkspace = (user?.role === "teacher" || user?.role === "admin")
     && ["review", "teaching", "publishing", "care"].includes(activeView);
   const navigation = user
     ? user.role === "teacher" ? teacherNavigation : user.role === "admin"

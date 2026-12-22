@@ -30,7 +30,7 @@ export function Timeline({ classroom, items, selected, onSelect, onSaved, active
     </div>}
     <h3>课堂发言</h3>
     {items.length === 0 && <div className={styles.empty}>
-      <h3>尚无发言片段</h3><p>接收上游结果，或在下方展开模拟事件回放开始演示。</p>
+      <h3>暂无课堂发言</h3>
     </div>}
     <ol className={styles.timelineList}>
       {items.map((item) => {

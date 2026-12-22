@@ -74,6 +74,10 @@
   overflow: hidden; padding: 12px; outline: none; }
 .app-content > [role="alert"], .app-content > [role="status"] { flex: 0 0 auto; max-height: 20dvh; overflow: auto; }
 .page-stage { flex: 1; display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+.recipient-workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  overflow: hidden; gap: 12px; }
+.recipient-pane { flex: 1; display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+.recipient-pane[hidden] { display: none !important; }
 .page-stage > .login-layout { width: 100%; height: 100%; min-height: 0; margin: 0 auto;
   overflow: hidden; align-items: center; }
 .page-stage .login-layout > section { max-height: 100%; overflow: auto; overscroll-behavior: contain; }
@@ -129,9 +133,9 @@
 }
 @media (max-width: 720px) {
   .shell-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas: "header" "rail" "content";
+    grid-template-columns: 70px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "header header" "rail content";
   }
   .app-header { position: relative; flex-wrap: wrap; height: auto; min-height: 64px; gap: 10px; padding: 14px 16px; }
   .app-brand { font-size: 22px; }
@@ -140,19 +144,22 @@
   .app-rail {
     top: 0;
     z-index: 20;
-    height: auto;
-    padding: 8px 12px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+    height: 100%;
+    padding: 10px 4px;
+    border-right: 1px solid var(--border);
   }
-  .rail-navigation { flex-direction: row; gap: 6px; overflow-x: auto; padding: 3px; }
-  .rail-item { flex: 0 0 auto; gap: 7px; width: auto; height: 40px; padding: 9px 12px; font-size: 14px; }
+  .rail-navigation { flex-direction: column; gap: 6px; padding: 0; }
+  .rail-item { flex: 0 0 auto; flex-direction: column; justify-content: center;
+    gap: 5px; width: 100%; height: 66px; padding: 8px 2px; font-size: 12px; }
   .rail-item svg { width: 18px; height: 18px; }
   .rail-item.is-active::before, .rail-note { display: none; }
   .app-content { padding: 12px; }
   .shell-classroom { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "header" "content"; }
-  .shell-signed-out { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "header" "content"; }
+  .shell-signed-out, .shell-parent { grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "header" "content"; }
+  .header-classroom-title { flex-basis: 100%; padding: 0; border: 0; font-size: 17px; order: 3; }
   .shell-signed-out .app-content { padding: 12px; }
   .page-stage > .login-layout { display: block; padding: 0; }
   .page-stage .login-intro { display: none; }
 }
+

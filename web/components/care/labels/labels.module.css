@@ -20,7 +20,8 @@
 .perspectives button { color: #5b6f89; background: #fff; border: 1px solid #dce5f1; border-radius: 6px; margin: 0; }
 .perspectives button[aria-pressed="true"] { color: #125fcf; background: #edf4ff; border-color: #a8c6f0; }
 .report p { white-space: pre-wrap; }
-.parentBrief { max-width: 680px; margin: 0 auto; }
+.parentBrief { max-width: 680px; margin: 0 auto; border-color: #efdbb6; background: #fffbf3; }
+.parentBrief h2 { color: #8a5b15; }
 .parentBrief p { font-size: 17px; line-height: 1.9; margin: 16px 0; }
 @media (max-width: 600px) { .parentBrief { padding: 16px; }.parentBrief p { font-size: 16px; line-height: 1.8; } }
 .audio { background: #f7faff; border-radius: 6px; padding: 12px; }
@@ -93,5 +94,18 @@
 }
 @media (max-width: 900px) { .summary { grid-template-columns: 1fr 1fr; } .periods { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
-  .summary { grid-template-columns: 1fr; } .seats { gap: 8px; grid-template-columns: repeat(3,1fr); }
+  .summary { grid-template-columns: 1fr; } .seats { gap: 32px 12px; grid-template-columns: repeat(3,1fr); }
 }
+.rosterCount { font-size: 12px; font-weight: 400; color: #8997aa; margin-left: 12px; }
+.detailHeader h2 { display: flex; align-items: center; gap: 12px; }.detailHeader { padding: 18px 20px; }
+.seats button { flex: 0 0 auto; min-height: 68px; height: 68px; box-shadow: 0 3px 0 #dce5ef; }
+.seats button svg { color: #739aca; }.seats button[aria-pressed="true"] svg { color: #1768f5; }
+.seats { row-gap: 28px; column-gap: 16px; padding-top: 20px; flex: 1; }
+.seatPanel .blackboard { padding: 14px 0; margin: 12px 10% 8px; }.detailScroll { padding: 20px; }
+.periods { grid-template-columns: minmax(0,1fr); }.period { padding: 18px; background: #fbfcfe; }
+.tag > button { width: 100%; min-height: 42px; border-radius: 6px; padding: 10px 12px;
+  font-size: 14px; background: #fff; border: 1px solid #e5ecf5; }
+.tag > button[aria-pressed="true"] { color: #1768f5; background: #eaf3ff; border-color: #bfd8ff; }
+.tag { padding: 7px 0; border-bottom: 0; }.batch { padding-top: 12px; }.batch header { font-size: 13px; }
+.wholeMetrics article { text-align: center; background: #f7faff; }.wholeMetrics h3 { justify-content: center; }
+@media (max-width: 700px) { .detailHeader { padding: 14px; }.detailScroll { padding: 12px; } }

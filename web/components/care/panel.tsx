@@ -6,6 +6,7 @@ import { seats } from "../../lib/care/labels/presentation";
 import type { Perspective } from "../../lib/care/labels/types";
 import { LabelDashboard } from "./labels/dashboard";
 import { WholeClassPanel } from "./whole-class";
+import { AppIcon } from "../chrome/icons";
 import common from "./care.module.css";
 import styles from "./labels/labels.module.css";
 
@@ -31,13 +32,14 @@ export function CarePanel({ classroom, active = true, initialPerspective = "teac
   </nav>
   <div className={styles.windows}><section className={`${common.card} ${styles.seatPanel}`}
     data-mobile-active={mobilePane === "layout"} aria-label="演示教室座位布局">
-    <h2>教室布局</h2>
+    <h2>教室布局 <small className={styles.rosterCount}>{classroom.students.length} 位学生</small></h2>
     <div className={styles.blackboard}>讲台</div>
     <div className={styles.seats}>{seats(classroom.students).map((seat) => <button key={seat.position} type="button"
       disabled={!seat.student} aria-pressed={selected === seat.student}
       aria-label={`${seat.student ?? "空位"}，${seat.position}号座位`}
       onClick={() => { if (seat.student) { setSelected((previous) => previous === seat.student ? "" : seat.student);
         setMobilePane("student"); } }}>
+      <AppIcon name="user" size={24} />
       <span>{seat.student ? `学生${Number(seat.student.replace(/^student-/, ""))}` : ""}</span>
     </button>)}</div>
   </section>
@@ -51,3 +53,4 @@ export function CarePanel({ classroom, active = true, initialPerspective = "teac
       initialPerspective={initialPerspective} />
   </div>)}</div></div></section>;
 }
+

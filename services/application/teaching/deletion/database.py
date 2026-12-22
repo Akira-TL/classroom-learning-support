@@ -8,6 +8,7 @@ DIRECT_TABLES = (
     "care_tag_batches",
     "care_explanations",
     "classroom_report_cache",
+    "parent_weekly_reports",
     "audio_assets",
     "input_frames",
     "input_sessions",
@@ -47,7 +48,8 @@ def clear_database(db: sqlite3.Connection, cid: str) -> list[Resource]:
             "(SELECT 1 FROM json_each(body,'$.comparison.baseline') "
             "WHERE json_extract(value,'$.classroom_id')=?) OR EXISTS "
             "(SELECT 1 FROM json_each(body,'$.comparison.current') "
-            "WHERE json_extract(value,'$.classroom_id')=?)", (cid, cid, cid),
+            "WHERE json_extract(value,'$.classroom_id')=?)",
+            (cid, cid, cid),
         )
     if "audio_assets" in tables:
         resources.extend(

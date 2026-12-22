@@ -1,0 +1,69 @@
+.drop { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  border: 2px dashed #abc9f4; background: #f5f9ff; border-radius: 9px; padding: 22px 28px; margin: 0 0 20px; }
+.drop > div { display: flex; align-items: center; gap: 14px; color: #5a7dad; min-width: 0; }
+.drop strong { font-size: 17px; overflow: hidden; text-overflow: ellipsis; }.drop button { color: #fff;
+  background: #1768f5; border-color: #1768f5; margin: 0; }.drop input { display: none; }
+.drop[data-dragging="true"] { border-color: #1768f5; background: #eaf3ff; }.drop p { width: 100%; margin: 0; }
+.stage { flex: 1; min-width: 0; min-height: 0; display: grid; gap: 16px;
+  grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr); overflow: hidden; }
+.stage [hidden] { display: none !important; }.left { display: grid; grid-template-rows: minmax(0,1fr) minmax(0,1fr);
+  min-width: 0; min-height: 0; gap: 14px; }.media,.markers,.right { border: 1px solid #e0e7f0;
+  background: #fff; border-radius: 9px; min-height: 0; min-width: 0; overflow: hidden; }
+.media {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  }.media h2,.markers h2 { font-size: 18px;
+  margin: 0 0 12px;
+}
+.screen { flex: 1; min-height: 0; background: #172333; border-radius: 7px; overflow: hidden; display: flex; }
+.screen video { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.screen .drop { width: 100%; margin: 0; padding: 20px; align-content: center; justify-content: center; }
+.markers { padding: 16px; overflow: auto; overscroll-behavior: contain; }.markers header { display: flex;
+  align-items: center; justify-content: space-between; gap: 14px; }.markers time { font-size: 12px; color: #7f8da4; }
+.axis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 100px;
+  font-size: 12px;
+  color: #8192aa;
+  margin-bottom: 10px;
+}
+.trackRow { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 12px; align-items: center; margin: 12px 0; }
+.trackRow > span { font-size: 13px; color: #607089; }.track { position: relative; height: 20px; background: #f0f4f9; }
+.track button { position: absolute; top: 0; bottom: 0; min-width: 4px; min-height: 0; background: #6199e9;
+  border: 0; border-radius: 2px; padding: 0; margin: 0; }.track button[aria-pressed="true"] { background: #8a5de4; }
+.right,.events {
+  display: flex;
+  flex-direction: column;
+  }.tabs { display: flex;
+  border-bottom: 1px solid #e4eaf3;
+  flex: 0 0 auto;
+}
+.tabs button { margin: 0; padding: 17px 24px; border: 0; border-radius: 0; background: #fff;
+  color: #657893; border-bottom: 3px solid transparent; }.tabs button[aria-pressed="true"] { color: #1768f5;
+  background: #f6f9ff; border-bottom-color: #1768f5; }.events { flex: 1; min-height: 0; overflow: hidden; }
+.events > header { padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 12px; align-items: center; flex: 0 0 auto; }.events h2 { font-size: 19px; margin: 0; }
+.events h2 small { margin-left: 8px; font-size: 13px; color: #8a98ad; }.rows { flex: 1; min-height: 0;
+  overflow: auto; padding: 0 16px 16px; overscroll-behavior: contain; }
+.event { display: grid; grid-template-columns: 90px 22px minmax(0,1fr) 20px; gap: 12px; align-items: center;
+  width: 100%; text-align: left; padding: 16px; min-height: 74px; margin: 0 0 12px; border: 1px solid #e4ebf4;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 400;
+  }
+  .event[aria-pressed="true"] { background: #eaf3ff;
+  border-color: #b1d0ff;
+  }
+.event > time { color: #567096; font-size: 13px; }.event svg { color: #1768f5; }.event strong { display: block;
+  font-size: 15px; color: #29415f; }.event small { display: block; margin-top: 5px; color: #8a99ad; font-size: 12px; }
+.overview { flex: 1; min-height: 0; overflow: hidden; }
+@media (max-width: 1050px) { .event { grid-template-columns: 78px minmax(0,1fr) 18px; gap: 8px; padding: 12px; }
+  .event > svg:first-of-type { display: none; } }
+@media (max-width: 800px) {
+  .stage { grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(180px,.8fr) minmax(0,1fr);
+}
+  .left { grid-template-rows: minmax(0,1fr); }.markers { display: none; }.drop { padding: 18px; } }
+.drop input[type="file"][aria-label] { display: none; }

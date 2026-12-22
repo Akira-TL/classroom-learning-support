@@ -34,6 +34,7 @@ class WholeContext(StrictModel):
     title: str
     objective: str
     questions: list[Question]
+    speech_scope: Literal["segments", "markers"] = "segments"
     utterance_count: int
     teacher_utterance_count: int
     student_utterance_count: int
@@ -45,6 +46,7 @@ class WholeReport(StrictModel):
     classroom_id: str
     perspective: StaffPerspective
     content: ExplainContent
+    speech_scope: Literal["segments", "markers"] = "segments"
     utterance_count: int
     question_count: int
     sounds: list[SoundCount]

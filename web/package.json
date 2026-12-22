@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "build:worklet": "tsc --project worklet/tsconfig.json",
-    "dev": "npm run build:worklet && next dev --hostname 127.0.0.1",
+    "dev": "npm run build:worklet && next dev --hostname 0.0.0.0",
     "build": "npm run build:worklet && next build",
-    "start": "next start --hostname 127.0.0.1",
+    "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

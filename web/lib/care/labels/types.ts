@@ -59,5 +59,9 @@ export const explanationSchema = z.object({ id: z.string(), classroom_id: z.stri
     summary: z.string(), followup: z.string() }), comparison: tagComparisonSchema });
 export type AutoExplanation = z.infer<typeof explanationSchema>;
 export const recipientExplanationSchema = explanationSchema.omit({ classroom_id: true, comparison: true })
-  .extend({ perspective: z.enum(["student", "parent"]) });
+  .extend({ perspective: z.enum(["student", "parent"]),
+    counts: z
+      .array(z.object({ label: tagLabelSchema, count: z.number().int().nonnegative().nullable() }))
+      .default([]),
+  });
 export type RecipientExplanation = z.infer<typeof recipientExplanationSchema>;

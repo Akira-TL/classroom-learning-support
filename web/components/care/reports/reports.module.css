@@ -1,0 +1,16 @@
+.cards { display: grid; gap: 16px; }.card { border: 1px solid #e2e9f3; border-radius: 9px;
+  background: #f7f9fc; padding: 22px; }.card h3 { display: flex; align-items: center; gap: 13px;
+  font-size: 20px; color: #183254; margin: 0 0 14px; }.card h3 > span { display: inline-flex; width: 42px;
+  height: 42px; flex: 0 0 42px; align-items: center; justify-content: center; border-radius: 50%;
+  color: #1768f5; background: #e4efff; }.card[data-tone="1"] h3 > span { color: #8458d9; background: #eee6ff; }
+.card[data-tone="2"] h3 > span { color: #198b78; background: #dff4ef; }
+.body { padding-left: 55px; font-size: 15px; line-height: 1.95; color: #52647f; overflow-wrap: anywhere; }
+.body p { margin: 0; white-space: pre-wrap; }.body ul { margin: 0; padding-left: 19px; }
+.body li + li { margin-top: 7px; }
+@media (max-width: 700px) {
+  .card { padding: 16px;
+  }.card h3 { font-size: 18px;
+  }.body { padding-left: 0;
+  font-size: 16px;
+  };
+}

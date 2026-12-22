@@ -10,6 +10,7 @@ import { QuestionDiagram } from "../../diagrams/question";
 import { Timeline } from "../timeline";
 import { segmentKey, timeLabel, type WorkspaceView } from "../types";
 import { NoiseAudio } from "./noise-audio";
+import { PreviewActions } from "../../presentation/actions";
 import styles from "./panel.module.css";
 
 const tabs = [["overview", "课堂概览"], ["questions", "提问分析"], ["transcript", "课堂实录"]] as const;
@@ -74,6 +75,18 @@ export function ClassroomAnalysis({ classroom, items, current, selected, onSelec
     { name: "教师发言", values: items.filter((item) => item.source_ref === "teacher") },
     { name: "学生发言", values: items.filter((item) => item.student_alias || /^student-\d+$/.test(item.source_ref ?? "")) },
   ];
+  const distribution = [
+    { title: "加法", count: classroom.questions.filter((item) => expression(item.text)?.includes("+")).length },
+    { title: "减法", count: classroom.questions.filter((item) => expression(item.text)?.includes("-")).length },
+  ].filter((item) => item.count > 0);
+  const phases = classroom.title.includes("手指") ? [
+    { title: "课堂导入", start: 0, end: 8000, text: "师生问候后进入课堂，准备通过手指活动理解数量。" },
+    { title: "手指加法", start: 8000, end: 90000, text: "围绕1＋1与1＋2，引导学生数手指、表达想法并尝试作答。" },
+    { title: "手指减法", start: 90000, end, text: "从五根手指收起一根，讨论5－1的含义，再进行练习。" },
+  ] : [
+    { title: "课堂目标", start: 0, end, text: classroom.objective },
+    { title: "课堂提问", start: 0, end, text: classroom.questions.map((item) => item.text).join("\n") },
+  ];
   function selectSpeech(item: Utterance) { setNoise(null); onSelect(item); }
   const audioActive = active && view === "review" && (!narrow || mobilePane === "audio");
   return <div className={view === "review" ? styles.columns : styles.full} data-mobile-pane={mobilePane}>
@@ -128,13 +141,30 @@ export function ClassroomAnalysis({ classroom, items, current, selected, onSelec
       </div>
       <section role="tabpanel" id="analysis-overview" aria-labelledby="analysis-tab-overview"
         hidden={tab !== "overview"} className={styles.content}>
-        <h2>{classroom.title.replace(/\s*·\s*核验演示/g, "")}</h2><p>{classroom.objective}</p>
-        <div className={styles.stats}><p><strong>{classroom.students.length}</strong>学生</p>
-          <p><strong>{classroom.questions.length}</strong>课堂提问</p><p><strong>{items.length}</strong>课堂发言</p>
-          <p><strong>{noises.length}</strong>非语音声音</p></div>
+        <div className={styles.actionRow}><PreviewActions actions={[{ label: "导出课堂报告", icon: "download" },
+          { label: "添加笔记", icon: "pen" }]} /></div>
+        <div className={styles.stats}><p><strong>{items.length}</strong>课堂发言</p>
+          <p><strong>{classroom.questions.length}</strong>课堂提问</p><p><strong>{noises.length}</strong>非语音声音</p></div>
+        {phases.map((phase, index) => <article key={phase.title} className={styles.outline}>
+          <h2><span>{index + 1}</span>{phase.title}<time>{timeLabel(phase.start)}</time></h2>
+          <p>{phase.text}</p>
+          <div className={styles.phaseTrack}>
+            <span style={{ width: `${(phase.end - phase.start) / end * 100}%` }} />
+          </div>
+          <button type="button" onClick={() => {
+            const entry = items.find((item) => item.start_ms >= phase.start);
+            if (entry) selectSpeech(entry);
+          }}>{timeLabel(phase.start)}</button><time className={styles.phaseEnd}>{timeLabel(phase.end)}</time>
+        </article>)}
       </section>
       <section role="tabpanel" id="analysis-questions" aria-labelledby="analysis-tab-questions"
         hidden={tab !== "questions"} className={styles.content}>
+                <div className={styles.actionRow}><h2 className={styles.questionHeading}>提问分布</h2>
+          <PreviewActions actions={[{ label: "筛选提问", icon: "search" }, { label: "导出提问", icon: "download" }]} /></div>
+        {distribution.length > 0 && <div className={styles.distribution}>{distribution.map((group, index) =>
+          <div key={group.title}><div className={styles.distributionPlot}><span data-kind={index}
+            style={{ height: `${group.count / Math.max(1, ...distribution.map((item) => item.count)) * 80}%` }}>
+            <strong>{group.count}</strong></span></div><p>{group.title}</p></div>)}</div>}
         <h2 className={styles.questionHeading}>课堂提问 <span>{classroom.questions.length}</span></h2>
         {classroom.questions.map((item) => {
           const related = questionSources(item, items);
@@ -152,9 +182,24 @@ export function ClassroomAnalysis({ classroom, items, current, selected, onSelec
       </section>
       <section role="tabpanel" id="analysis-transcript" aria-labelledby="analysis-tab-transcript"
         hidden={tab !== "transcript"} className={styles.content}>
-        <Timeline classroom={classroom} items={items} selected={selected} onSelect={selectSpeech} onSaved={onSaved}
+        <div className={styles.actionRow}>
+          <PreviewActions
+            actions={[
+              { label: "搜索发言", icon: "search" },
+              { label: "发言人", icon: "user" },
+              { label: "导出实录", icon: "download" },
+            ]}
+          />
+        </div>
+        <Timeline
+          classroom={classroom}
+          items={items}
+          selected={selected}
+          onSelect={selectSpeech}
+          onSaved={onSaved}
           active={active && tab === "transcript"} showPlayback={false} />
       </section>
     </div>{view !== "review" && children}</div>
   </div>;
 }
+

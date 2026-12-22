@@ -36,6 +36,22 @@
 .readerBody { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain;
   scrollbar-gutter: stable; padding-right: 4px; }
 .readerBody:focus-visible { outline: 2px solid #82b0ff; outline-offset: -2px; }
+.parentPage { border: 0; background: transparent; padding: 0; max-width: 680px; width: 100%; margin: 0 auto; }
+.parentPage .readerHeader { display: flex; flex-direction: column; align-items: start; gap: 8px; margin-bottom: 18px; }
+.parentPage .readerHeader h2 { font-size: 28px; }.parentDate { font-size: 14px; color: #8390a5; }
+.parentMetrics { padding: 18px; background: #fff; border: 1px solid #dfe7f1; border-radius: 10px; margin-bottom: 16px; }
+.parentMetrics h2 { font-size: 20px; margin: 0 0 12px; }
+.parentMetric { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center;
+  gap: 12px; padding: 12px; margin-top: 10px; border: 1px solid #e3e9f2; border-radius: 8px; }
+.parentMetricIcon { display: flex; align-items: center; justify-content: center; height: 42px;
+  background: #eef4ff; color: #146cf5; border-radius: 50%; }
+.parentMetricIcon[data-kind="cough"] { background: #f1eaff; color: #8753df; }
+.parentMetricIcon[data-kind="pen_sound"] { background: #fff0da; color: #e49322; }
+.parentMetricCount { color: #1768f5; font-size: 27px; font-weight: 650; }.parentMetricCount small { font-size: 14px; }
+@media (max-width: 600px) {
+  .parentPage .readerHeader h2 { font-size: 24px; }.parentMetrics { padding: 14px; }
+  .parentMetric { padding: 10px; gap: 10px; }.parentMetric strong { font-size: 16px; }
+}
 @media (max-width: 900px) {
   .layout { grid-template-columns: 160px minmax(0,1fr); } .periods { grid-template-columns: 1fr; }
 }

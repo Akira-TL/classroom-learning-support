@@ -68,3 +68,39 @@
   .questionBody { padding: 0 16px 16px; }.tabs button { flex: 1; padding: 14px 7px; font-size: 14px; }
   .slide { padding: 16px; }.slide h2 { font-size: 24px; }.markers { padding: 12px; }
 }
+.actionRow { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 18px; flex-wrap: wrap; }.actionRow:has(> :only-child) { justify-content: flex-end; }
+.actionRow h2 { margin: 0; }.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px; margin: 0 0 20px; border: 1px solid #e4ebf5; background: #f8faff; border-radius: 8px; padding: 16px; }
+.stats p { margin: 0; text-align: center; }.stats strong { font-size: 29px; color: #1768f5; }
+.outline { padding: 22px; border: 1px solid #e5ebf3; background: #f8fafc; border-radius: 9px; margin-bottom: 18px; }
+.outline h2 { display: flex; align-items: center; gap: 12px; font-size: 19px; margin-bottom: 14px; }
+.outline h2 > span { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center;
+  color: #fff; background: #5f9cf2; border-radius: 50%; }.outline h2 time { margin-left: auto; font-size: 13px;
+  color: #7c8ca2;
+  font-weight: 400;
+  }
+  .outline p { color: #62728c;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  }
+.phaseTrack { height: 8px; background: #e1e7ef; border-radius: 4px; overflow: hidden; margin: 18px 0 12px; }
+.phaseTrack > span { display: block; height: 100%; background: #7eacf0; border-radius: 4px; }
+.outline > button {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #1768f5;
+  background: #edf4ff;
+  border: 1px solid #cfdef7;
+  margin: 0;
+}
+.phaseEnd { float: right; color: #8593a8; font-size: 12px; }.distribution { display: flex; gap: 50px;
+  padding: 10px 25px 14px; border: 1px solid #e5ebf4; border-radius: 8px; margin-bottom: 24px; }
+.distribution > div { flex: 1; text-align: center; }.distributionPlot { height: 130px; display: flex;
+  align-items: flex-end; justify-content: center; border-bottom: 1px solid #d9e2ee;
+  background: repeating-linear-gradient(0deg,transparent 0,transparent 31px,#eef3f8 31px,#eef3f8 32px); }
+.distributionPlot > span { display: block; width: 70px; max-width: 70%; background: #7ab1f1;
+  position: relative; border-radius: 4px 4px 0 0; }.distributionPlot > span[data-kind="1"] { background: #efb261; }
+.distributionPlot strong { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); color: #3d5a80; }
+.distribution p { margin: 8px 0 0; color: #75859c; font-size: 14px; }
