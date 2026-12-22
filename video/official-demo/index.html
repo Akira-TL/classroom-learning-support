@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #070d1c;
+        --ink: #f2f6ff;
+        --muted: #8fa3c7;
+        --cyan: #5ee6ff;
+        --amber: #ffad42;
+        --font-display: "Microsoft YaHei", "微软雅黑", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        font-family: var(--font-display);
+        color: var(--ink);
+        background: radial-gradient(ellipse at 50% 35%, #12224a 0%, var(--ground) 65%);
+      }
+      .scene { position: absolute; inset: 0; }
+      .viewport {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 22px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(94, 230, 255, 0.18);
+        background: #f4f7fc;
+      }
+      .viewport.dark { background: #050a16; }
+      .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      .stage img { display: block; }
+      .hl {
+        position: absolute;
+        border: 5px solid var(--amber);
+        border-radius: 14px;
+        box-shadow: 0 0 0 9999px rgba(7, 13, 28, 0.0), 0 0 36px rgba(255, 173, 66, 0.65);
+        opacity: 0;
+      }
+      .subtitle {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 54px;
+        text-align: center;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+      }
+      .tag { position: absolute; left: 80px; top: 44px; font-size: 30px; letter-spacing: 0.2em; color: var(--cyan); }
+      .note { position: absolute; font-size: 28px; color: var(--muted); }
+      #s1 .bars { position: absolute; left: 160px; right: 160px; top: 210px; height: 420px; }
+      #s1 .row { position: absolute; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 6px; }
+      #s1 .row b { flex: 1; border-radius: 4px; }
+      #s1 .label {
+        position: absolute;
+        left: -130px;
+        width: 110px;
+        text-align: right;
+        font-size: 28px;
+        color: var(--muted);
+      }
+      #s1 .big {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 700px;
+        text-align: center;
+        font-size: 64px;
+        font-weight: 800;
+      }
+      #s2 .points { position: absolute; left: 1060px; top: 200px; width: 780px; }
+      #s2 .point { font-size: 46px; font-weight: 700; margin-bottom: 46px; opacity: 0; }
+      #s2 .point span { display: block; font-size: 28px; font-weight: 400; color: var(--muted); margin-top: 12px; }
+      #s2 .point em { font-style: normal; color: var(--amber); }
+      #s6 .brand { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      #s6 .name {
+        font-size: 168px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        background: linear-gradient(90deg, var(--cyan), #9fb8ff 55%, var(--amber));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #s6 .sub { margin-top: 18px; font-size: 44px; letter-spacing: 0.3em; color: var(--ink); }
+      #s6 .slogan { margin-top: 70px; font-size: 52px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.5" data-width="1920" data-height="1080">
+      <section id="s1" class="scene clip" data-start="0" data-duration="8.5" data-track-index="0">
+        <div class="bars">
+          <div class="row" id="r0" style="top: 0px"><i class="label">老师</i></div>
+          <div class="row" id="r1" style="top: 90px"><i class="label">学生甲</i></div>
+          <div class="row" id="r2" style="top: 180px"><i class="label">学生乙</i></div>
+          <div class="row" id="r3" style="top: 270px"><i class="label">学生丙</i></div>
+          <div class="row" id="r4" style="top: 360px"><i class="label">学生丁</i></div>
+        </div>
+        <div class="big" id="s1q">学生说了什么？是谁说的？</div>
+        <div class="subtitle">一节课四十分钟，录播只录得到老师的声音。</div>
+      </section>
+
+      <section id="s2" class="scene clip" data-start="8.5" data-duration="9" data-track-index="0">
+        <div class="tag">01　课堂声场</div>
+        <div class="viewport dark" id="v2" style="left: 80px; top: 110px; width: 920px; height: 760px">
+          <div class="stage" data-layout-allow-overflow id="st2">
+            <img src="assets/poster-soundfield.png" width="1055" height="1491" alt="" />
+          </div>
+        </div>
+        <div class="points">
+          <div class="point" id="p1">两只麦克风定位声源<span>双麦克风阵列，按方位跟踪发言人</span></div>
+          <div class="point" id="p2">课前两句话注册声音<span>课中匹配发言人，增强目标人声</span></div>
+          <div class="point" id="p3">几个人同时说，也能分开<span>五人重叠分离增益 <em>+1.92 dB</em></span></div>
+        </div>
+        <div class="note" style="left: 1060px; top: 830px">指标来自合成语音与模拟教室评测，真实课堂录音尚待验证</div>
+        <div class="subtitle">课前读两句话注册声音，几个人同时发言，也能分开。</div>
+      </section>
+
+      <section id="s3" class="scene clip" data-start="17.5" data-duration="12" data-track-index="0">
+        <div class="tag">02　老师核验</div>
+        <div class="viewport" id="v3" style="left: 80px; top: 100px; width: 1760px; height: 790px">
+          <div class="stage" data-layout-allow-overflow id="st3">
+            <img src="assets/workbench.png" width="1586" height="992" alt="" />
+            <div class="hl" id="h3a" style="left: 526px; top: 430px; width: 590px; height: 90px"></div>
+            <div class="hl" id="h3b" style="left: 1152px; top: 362px; width: 410px; height: 460px"></div>
+          </div>
+        </div>
+        <div class="subtitle">每一条判断，都能回到原话和时间点，由老师核验之后才算数。</div>
+      </section>
+
+      <section id="s4" class="scene clip" data-start="29.5" data-duration="12" data-track-index="0">
+        <div class="tag">03　课堂报告</div>
+        <div class="viewport" id="v4" style="left: 80px; top: 100px; width: 1760px; height: 790px">
+          <div class="stage" data-layout-allow-overflow id="st4">
+            <img src="assets/analysis.png" width="1586" height="992" alt="" />
+            <div class="hl" id="h4a" style="left: 36px; top: 732px; width: 722px; height: 42px"></div>
+            <div class="hl" id="h4b" style="left: 36px; top: 778px; width: 722px; height: 42px"></div>
+            <div class="hl" id="h4c" style="left: 36px; top: 823px; width: 722px; height: 42px"></div>
+            <div class="hl" id="h4d" style="left: 36px; top: 868px; width: 722px; height: 42px"></div>
+            <div class="hl" id="h4e" style="left: 1460px; top: 172px; width: 70px; height: 40px"></div>
+            <div class="hl" id="h4f" style="left: 1460px; top: 488px; width: 70px; height: 40px"></div>
+          </div>
+        </div>
+        <div class="subtitle">课后，老师能看到谁在说、哪里有重叠，提问停留在哪个层次。</div>
+      </section>
+
+      <section id="s5" class="scene clip" data-start="41.5" data-duration="10" data-track-index="0">
+        <div class="tag">04　分角色反馈</div>
+        <div class="viewport" id="v5" style="left: 80px; top: 100px; width: 1760px; height: 790px">
+          <div class="stage" data-layout-allow-overflow id="st5">
+            <img src="assets/roles.png" width="1586" height="992" alt="" />
+            <div class="hl" id="h5a" style="left: 24px; top: 84px; width: 368px; height: 876px"></div>
+            <div class="hl" id="h5b" style="left: 416px; top: 84px; width: 360px; height: 876px"></div>
+            <div class="hl" id="h5c" style="left: 1010px; top: 704px; width: 530px; height: 132px"></div>
+          </div>
+        </div>
+        <div class="subtitle">老师确认后，学生收到练习，家长收到家庭活动，管理者只看汇总。</div>
+      </section>
+
+      <section id="s6" class="scene clip" data-start="51.5" data-duration="6" data-track-index="0">
+        <div class="brand">
+          <div class="name" id="s6n">观音</div>
+          <div class="sub" id="s6s">课堂学习支持系统</div>
+          <div class="slogan" id="s6g">让课堂里每个学生的声音都被听见</div>
+        </div>
+        <div class="note" style="left: 0; right: 0; bottom: 60px; text-align: center">演示画面均为模拟资料，不含真实学生信息</div>
+      </section>
+      <audio id="vo-s1" src="assets/vo-s1.wav" data-start="0.3" data-duration="7.62" data-track-index="1"></audio>
+      <audio id="vo-s2" src="assets/vo-s2.wav" data-start="8.7" data-duration="8.67" data-track-index="1"></audio>
+      <audio id="vo-s3" src="assets/vo-s3.wav" data-start="17.9" data-duration="6.92" data-track-index="1"></audio>
+      <audio id="vo-s4" src="assets/vo-s4.wav" data-start="29.9" data-duration="7.41" data-track-index="1"></audio>
+      <audio id="vo-s5" src="assets/vo-s5.wav" data-start="41.9" data-duration="7.22" data-track-index="1"></audio>
+      <audio id="vo-s6" src="assets/vo-s6.wav" data-start="52" data-duration="3.87" data-track-index="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const colors = ["#5ee6ff", "#3a4a6e", "#3a4a6e", "#3a4a6e", "#3a4a6e"];
+      for (let r = 0; r < 5; r++) {
+        const row = document.getElementById("r" + r);
+        for (let i = 0; i < 64; i++) {
+          const b = document.createElement("b");
+          const amp = r === 0
+            ? 0.35 + 0.65 * Math.abs(Math.sin(i * 0.53) * Math.cos(i * 0.21))
+            : 0.08 + 0.12 * Math.abs(Math.sin(i * (0.7 + r * 0.31)));
+          b.style.height = Math.round(64 * amp) + "px";
+          b.style.background = colors[r];
+          b.dataset.row = r;
+          row.appendChild(b);
+        }
+      }
+      function focus(stage, vp, region, at, dur) {
+        const vw = vp.offsetWidth, vh = vp.offsetHeight;
+        const k = Math.min(vw / region.w, vh / region.h);
+        const x = (vw - region.w * k) / 2 - region.x * k;
+        const y = (vh - region.h * k) / 2 - region.y * k;
+        if (dur === 0) tl.set(stage, { x, y, scale: k }, at);
+        else tl.to(stage, { x, y, scale: k, duration: dur, ease: "power2.inOut" }, at);
+      }
+      function pulse(sel, at, len) {
+        tl.fromTo(sel, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, at);
+        tl.to(sel, { opacity: 0, duration: 0.3 }, at + len);
+      }
+
+      tl.from("#s1 .row", { opacity: 0, x: -40, duration: 0.5, stagger: 0.12 }, 0.1);
+      const studentBars = "#s1 .row b:not([data-row='0'])";
+      tl.to(studentBars, { background: "#1d2740", duration: 0.6 }, 2.0);
+      tl.from("#s1q", { opacity: 0, y: 30, duration: 0.6, ease: "power3.out" }, 4.3);
+      tl.to(studentBars, { background: "#ffad42", duration: 0.5, stagger: { each: 0.004, from: "edges" } }, 5.8);
+
+      const st2 = document.getElementById("st2"), v2 = document.getElementById("v2");
+      focus(st2, v2, { x: 0, y: 0, w: 1055, h: 1491 }, 8.5, 0);
+      focus(st2, v2, { x: 20, y: 520, w: 760, h: 420 }, 9.1, 2.0);
+      focus(st2, v2, { x: 520, y: 640, w: 520, h: 330 }, 11.7, 1.8);
+      focus(st2, v2, { x: 30, y: 990, w: 1000, h: 200 }, 14.3, 1.8);
+      tl.to("#p1", { opacity: 1, x: 0, duration: 0.5 }, 9.3);
+      tl.to("#p2", { opacity: 1, duration: 0.5 }, 11.9);
+      tl.to("#p3", { opacity: 1, duration: 0.5 }, 14.5);
+      tl.from("#s2 .note", { opacity: 0, duration: 0.5 }, 12.1);
+
+      const st3 = document.getElementById("st3"), v3 = document.getElementById("v3");
+      focus(st3, v3, { x: 0, y: 0, w: 1586, h: 992 }, 17.5, 0);
+      focus(st3, v3, { x: 500, y: 300, w: 660, h: 400 }, 19, 1.8);
+      pulse("#h3a", 20.9, 3.4);
+      focus(st3, v3, { x: 1120, y: 340, w: 470, h: 500 }, 24.5, 1.6);
+      pulse("#h3b", 26.1, 2.9);
+      focus(st3, v3, { x: 0, y: 0, w: 1586, h: 992 }, 28.5, 0.9);
+
+      const st4 = document.getElementById("st4"), v4 = document.getElementById("v4");
+      focus(st4, v4, { x: 0, y: 0, w: 1586, h: 992 }, 29.5, 0);
+      focus(st4, v4, { x: 20, y: 640, w: 760, h: 330 }, 30.7, 1.6);
+      pulse("#h4a", 32.5, 0.9);
+      pulse("#h4b", 33.4, 0.9);
+      pulse("#h4c", 34.3, 0.9);
+      pulse("#h4d", 35.2, 0.9);
+      focus(st4, v4, { x: 790, y: 150, w: 770, h: 590 }, 36.5, 1.6);
+      pulse("#h4e", 38.1, 2.6);
+      pulse("#h4f", 38.4, 2.3);
+
+      const st5 = document.getElementById("st5"), v5 = document.getElementById("v5");
+      focus(st5, v5, { x: 0, y: 0, w: 1586, h: 992 }, 41.5, 0);
+      pulse("#h5a", 42.5, 2.4);
+      pulse("#h5b", 45.1, 2.4);
+      focus(st5, v5, { x: 800, y: 560, w: 780, h: 360 }, 47.5, 1.4);
+      pulse("#h5c", 48.9, 2.2);
+
+      tl.from("#s6n", { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 1.0, ease: "power3.out" }, 51.8);
+      tl.from("#s6s", { opacity: 0, y: 20, duration: 0.6 }, 52.7);
+      tl.from("#s6g", { opacity: 0, y: 20, duration: 0.7 }, 53.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

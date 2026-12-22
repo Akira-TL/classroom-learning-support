@@ -1,0 +1,6 @@
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.actions button:disabled { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 8px 12px;
+  border: 1px solid #d6e4fa; background: #fff; color: #1768f5; margin: 0; border-radius: 6px; opacity: 1;
+  font-size: 13px; cursor: default; white-space: nowrap; }
+.actions button:last-child:disabled { background: #1768f5; border-color: #1768f5; color: #fff; }
+@media (max-width: 700px) { .actions { gap: 6px; }.actions button:disabled { padding: 7px 9px; font-size: 12px; } }

@@ -1,9 +1,13 @@
 import { z } from "zod";
 
+export const demoRoleSchema = z.enum(["teacher", "head_teacher", "student", "parent", "teaching_director"]);
+export type DemoRole = z.infer<typeof demoRoleSchema>;
+
 export const userSchema = z.object({
   id: z.string(),
   role: z.enum(["teacher", "student", "parent", "admin"]),
   student_id: z.string().nullable().optional(),
+  display_role: demoRoleSchema.optional(),
 });
 
 export const questionSchema = z.object({
@@ -18,8 +22,8 @@ export const contentSchema = z.object({
   title: z.string().trim().min(1).max(200),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   objective: z.string().trim().min(1).max(2000),
-  students: z.array(z.string().regex(/^student-(0[1-9]|10)$/)).min(1).max(10),
-  questions: z.array(questionSchema).min(1).max(30),
+  students: z.array(z.string().regex(/^student-(0[1-9]|1[0-9]|2[0-4])$/)).min(1).max(24),
+  questions: z.array(questionSchema).min(0).max(30),
   source: z.string().trim().min(1).max(1000),
   authorization: z.string().trim().min(1).max(2000),
 });
@@ -51,3 +55,5 @@ export function emptyQuestion(index: number): Question {
     diagram_required: false, diagram_description: null,
   };
 }
+
+
